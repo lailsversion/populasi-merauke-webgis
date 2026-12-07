@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Merauke Population Map</title>
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <a href="peta.html" class="back-link">← Kembali ke Peta</a>
+
+            <div class="auth-heading">
+                <div class="auth-logo">MP</div>
+                <p class="eyebrow">MER AUKE POPULATION MAP</p>
+                <h1>Selamat Datang</h1>
+                <p>Masuk untuk melanjutkan ke WebGIS Merauke.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="nama@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Masukkan password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+                <p id="authMessage" class="auth-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="auth-footer">
+                Belum punya akun?
+                <a href="register.html">Daftar sekarang</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script type="module" src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Penduduk | Merauke Population Map</title>
+    <link rel="stylesheet" href="../css/peta.css">
+    <script type="module" src="../js/peta.js"></script>
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="peta.html" class="brand-mark" title="Beranda - Merauke Population Map">
+                MP
+            </a>
+
+            <nav class="side-nav">
+
+                <a href="peta.html" class="nav-item active" title="Beranda">
+                    <span class="nav-icon">⌂</span>
+                    <span class="nav-label">Beranda</span>
+                </a>
+
+                <a href="dashboard.html" class="nav-item" title="Dashboard Admin">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="nav-item" title="Login Admin">
+                    <span class="nav-icon">↪</span>
+                    <span class="nav-label">Login</span>
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- PANEL INFORMASI -->
+        <aside class="details-panel">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">WEBGIS KABUPATEN MERAUKE</p>
+                    <h1>Persebaran Penduduk</h1>
+                    <p class="subtitle">Informasi kependudukan per distrik</p>
+                </div>
+
+                <span class="year-badge">2024</span>
+            </div>
+
+
+            <div class="location-info">
+                <span class="status-dot"></span>
+                <span>Kabupaten Merauke, Papua Selatan</span>
+            </div>
+
+            
+<!-- PENCARIAN DISTRIK -->
+<section class="search-section">
+    <h2>Cari Distrik</h2>
+
+    <form id="districtSearchForm" class="search-form">
+        <input
+            type="text"
+            id="districtSearch"
+            list="districtList"
+            placeholder="Masukkan nama distrik..."
+            autocomplete="off"
+            required
+        >
+
+        <datalist id="districtList"></datalist>
+
+        <button type="submit" id="searchButton">
+            Cari
+        </button>
+    </form>
+
+    <p id="searchMessage" class="search-message">
+        Ketik nama distrik untuk mencari wilayah.
+    </p>
+</section>
+
+
+            <!-- RINGKASAN -->
+            <section class="summary-section">
+
+                <h2>Ringkasan Wilayah</h2>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span class="summary-icon">⌖</span>
+                        <strong>22</strong>
+                        <span>Jumlah Distrik</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-icon">▧</span>
+                        <strong>2024</strong>
+                        <span>Tahun Data</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEGENDA -->
+            <section class="legend-section">
+
+                <div class="section-heading">
+                    <h2>Legenda Peta</h2>
+                    <span>KEPADATAN</span>
+                </div>
+
+                <p class="legend-description">
+                    Kepadatan penduduk (jiwa/km²)
+                </p>
+
+                <div class="legend-list">
+
+                    <div class="legend-item">
+                        <span class="color-box very-low"></span>
+                        <span class="legend-name">Sangat Rendah</span>
+                        <span class="legend-range">0,5–1,1</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="color-box low"></span>
+                        <span class="legend-name">Rendah</span>
+                        <span class="legend-range">1,1–1,4</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="color-box medium"></span>
+                        <span class="legend-name">Sedang</span>
+                        <span class="legend-range">1,4–2,4</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="color-box high"></span>
+                        <span class="legend-name">Tinggi</span>
+                        <span class="legend-range">2,4–15,9</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="color-box very-high"></span>
+                        <span class="legend-name">Sangat Tinggi</span>
+                        <span class="legend-range">15,9–233,5</span>
+                    </div>
+
+                </div>
+
+                <p class="legend-note">
+                    Klasifikasi warna mengikuti hasil pengolahan data di QGIS.
+                </p>
+
+            </section>
+
+
+            <!-- PETUNJUK -->
+            <div class="info-card">
+                <span class="info-symbol">i</span>
+                <p>
+                    Pilih salah satu wilayah distrik pada peta
+                    untuk melihat informasi kependudukannya.
+                </p>
+            </div>
+
+
+            <!-- SUMBER DATA -->
+            <div class="source-info">
+                <span class="source-label">SUMBER INFORMASI</span>
+                <strong>Data Kependudukan Kabupaten Merauke</strong>
+                <span>Tahun data: 2024 | Luas wilayah: BPS Kabupaten Merauke Dalam Angka 2025</span>
+            </div>
+
+        </aside>
+
+
+<!-- AREA PETA -->
+<main class="map-area">
+
+    <div class="map-label">
+        <span class="map-indicator"></span>
+        Peta Interaktif
+    </div>
+
+    <iframe
+        id="mapFrame"
+        src="../peta-qgis/index.html"
+        title="Peta Persebaran Penduduk Kabupaten Merauke"
+        class="map-frame"
+        allowfullscreen>
+    </iframe>
+
+</main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+WebGIS Persebaran Penduduk Kabupaten Merauke
+
+CARA UPLOAD KE GITHUB PAGES
+1. Ekstrak seluruh isi ZIP ini.
+2. Upload SEMUA ISI folder hasil ekstrak langsung ke root repository GitHub.
+   Pastikan index.html terlihat sejajar dengan folder css, html, js, dan peta-qgis.
+3. Commit ke branch main.
+4. Buka Settings > Pages.
+5. Pada Build and deployment, pilih Deploy from a branch.
+6. Pilih branch main dan folder /(root), lalu Save.
+7. Buka URL GitHub Pages setelah deployment selesai.
+
+Jangan upload ZIP sebagai satu file dan jangan masukkan semua isi ke dalam folder pembungkus tambahan.

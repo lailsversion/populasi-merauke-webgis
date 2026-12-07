@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+    <html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard Admin | Merauke Population Map</title>
+        <link rel="stylesheet" href="../css/dashboard.css">
+    </head>
+    <body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">MER<span>AUKE</span></div>
+
+            <p class="sidebar-label">ADMIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <button class="nav-button active" data-view="overview">
+                    ▦ Ringkasan
+                </button>
+
+                <button class="nav-button" data-view="population">
+                    ▤ Data Penduduk
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="peta.html" class="home-button" title="Kembali ke Beranda">
+                    ⌂ Kembali ke Beranda
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Keluar
+                </button>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1 id="pageTitle">Dashboard Admin</h1>
+                    <p>Pengelolaan WebGIS Persebaran Penduduk Kabupaten Merauke</p>
+                </div>
+
+                <div class="profile" id="userEmail">
+                    Memeriksa akun...
+                </div>
+
+            </header>
+
+
+            <!-- RINGKASAN -->
+            <section class="content-view active" id="overviewView">
+
+                <h2 class="section-title">Ringkasan Sistem</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Jumlah Distrik pada Peta</p>
+                        <h2>22</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Data Penduduk di Firestore</p>
+                        <h2 id="populationCount">0</h2>
+                    </div>
+
+
+                </div>
+
+                <div class="panel">
+                    <h2 class="section-title">Selamat Datang di Dashboard Admin</h2>
+                    <p>
+                        Melalui dashboard ini, admin dapat mengelola dan memperbarui
+                        data kependudukan Kabupaten Merauke yang ditampilkan pada peta.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- DATA PENDUDUK -->
+        
+    <section class="content-view" id="populationView">
+
+        <div class="section-heading">
+            <h2 class="section-title">Data Penduduk</h2>
+
+            <button type="button" id="addPopulationButton"
+                    class="action-button">
+                + Tambah Data
+            </button>
+        </div>
+
+        <p class="section-description">
+            Kelola informasi kependudukan Kabupaten Merauke.
+        </p>
+
+        <!-- FORM TAMBAH DAN EDIT -->
+        <form id="populationForm" class="panel" hidden>
+
+            <h3 id="formTitle">Tambah Data Penduduk</h3>
+
+            <input type="hidden" id="recordId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="namaDistrik">Nama Distrik</label>
+                    <select id="namaDistrik" required>
+                        <option value="">Pilih Distrik</option>
+                        <option>Animha</option>
+                        <option>Eligobel</option>
+                        <option>Ilwayab</option>
+                        <option>Jagebob</option>
+                        <option>Kaptel</option>
+                        <option>Kimaam</option>
+                        <option>Kontuar</option>
+                        <option>Kurik</option>
+                        <option>Malind</option>
+                        <option>Merauke</option>
+                        <option>Muting</option>
+                        <option>Naukenjerai</option>
+                        <option>Ngguti</option>
+                        <option>Okaba</option>
+                        <option>Padua</option>
+                        <option>Semangga</option>
+                        <option>Sota</option>
+                        <option>Tabonji</option>
+                        <option>Tanah Miring</option>
+                        <option>Tubang</option>
+                        <option>Ulilin</option>
+                        <option>Waan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tahunData">Tahun Data</label>
+                    <input type="number" id="tahunData"
+                        min="2000" max="2100"
+                        value="2024" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lakiLaki">Penduduk Laki-laki</label>
+                    <input type="number" id="lakiLaki"
+                        min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="perempuan">Penduduk Perempuan</label>
+                    <input type="number" id="perempuan"
+                        min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalPenduduk">Total Penduduk</label>
+                    <input type="number" id="totalPenduduk"
+                        readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="luasWilayah">Luas Wilayah (km²)</label>
+                    <input type="number" id="luasWilayah"
+                        min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kepadatanPenduduk">
+                        Kepadatan (jiwa/km²)
+                    </label>
+                    <input type="number" id="kepadatanPenduduk"
+                        min="0" step="0.01" readonly>
+                </div>
+
+            </div>
+
+            <p id="formMessage" class="form-message"></p>
+
+            <div class="form-actions">
+                <button type="submit" class="action-button">
+                    Simpan Data
+                </button>
+
+                <button type="button" id="cancelFormButton"
+                        class="cancel-button">
+                    Batal
+                </button>
+            </div>
+
+        </form>
+
+
+        <!-- TABEL DATA -->
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Distrik</th>
+                        <th>Tahun</th>
+                        <th>Laki-laki</th>
+                        <th>Perempuan</th>
+                        <th>Total</th>
+                        <th>Luas Wilayah (km²)</th>
+                        <th>Kepadatan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="populationTableBody">
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            Memuat data...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+        </main>
+
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+
+    </body>
+    </html>

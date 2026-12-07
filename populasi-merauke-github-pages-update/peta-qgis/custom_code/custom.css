@@ -1,0 +1,10 @@
+/* qgis2web custom CSS. Loaded after the generated map styles. */
+/* Menyembunyikan judul bawaan QGIS2Web */
+.leaflet-control.info {
+    display: none !important;
+}
+
+/* Menyembunyikan deskripsi bawaan QGIS2Web */
+#abstract {
+    display: none !important;
+}

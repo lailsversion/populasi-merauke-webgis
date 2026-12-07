@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi | Merauke Population Map</title>
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <a href="peta.html" class="back-link">← Kembali ke Peta</a>
+
+            <div class="auth-heading">
+                <div class="auth-logo">MP</div>
+                <p class="eyebrow">MER AUKE POPULATION MAP</p>
+                <h1>Buat Akun</h1>
+                <p>Daftar untuk mengakses informasi kependudukan Merauke.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="registerName">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="nama@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Minimal 6 karakter"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Konfirmasi Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Ulangi password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="registerButton">
+                    Daftar Sekarang
+                </button>
+
+                <p id="authMessage" class="auth-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="auth-footer">
+                Sudah punya akun?
+                <a href="login.html">Login di sini</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script type="module" src="../js/auth.js"></script>
+</body>
+</html>
